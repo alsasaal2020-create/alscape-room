@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RiddleCraft — Build escape room riddles for your classroom</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'sans-serif'] },
+          colors: {
+            stone: {
+              50:  '#fafaf9',
+              100: '#f5f5f4',
+              200: '#e7e5e4',
+              300: '#d6d3d1',
+              400: '#a8a29e',
+              500: '#78716c',
+              600: '#57534e',
+              700: '#44403c',
+              800: '#292524',
+              900: '#1c1917',
+            },
+            amber: {
+              50:  '#fffbeb',
+              100: '#fef3c7',
+              200: '#fde68a',
+              300: '#fcd34d',
+              400: '#fbbf24',
+              500: '#f59e0b',
+              600: '#d97706',
+              700: '#b45309',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Inter', sans-serif; }
+
+    .fade-up {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.55s ease, transform 0.55s ease;
+    }
+    .fade-up.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .stagger-1 { transition-delay: 0.05s; }
+    .stagger-2 { transition-delay: 0.15s; }
+    .stagger-3 { transition-delay: 0.25s; }
+    .stagger-4 { transition-delay: 0.35s; }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background-color: #d97706;
+      color: #fff;
+      font-weight: 600;
+      font-size: 15px;
+      padding: 12px 24px;
+      border-radius: 12px;
+      border: none;
+      cursor: pointer;
+      transition: background-color 0.2s ease, transform 0.15s ease;
+      text-decoration: none;
+    }
+    .btn-primary:hover {
+      background-color: #b45309;
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background-color: transparent;
+      color: #44403c;
+      font-weight: 500;
+      font-size: 15px;
+      padding: 12px 24px;
+      border-radius: 12px;
+      border: 1.5px solid #d6d3d1;
+      cursor: pointer;
+      transition: border-color 0.2s ease, color 0.2s ease;
+      text-decoration: none;
+    }
+    .btn-secondary:hover {
+      border-color: #a8a29e;
+      color: #1c1917;
+    }
+
+    .card {
+      background: #fff;
+      border: 1px solid #e7e5e4;
+      border-radius: 16px;
+      padding: 28px;
+      transition: box-shadow 0.2s ease, transform 0.2s ease;
+    }
+    .card:hover {
+      box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+      transform: translateY(-2px);
+    }
+
+    /* Phone mockup styles */
+    .phone-screen {
+      background: #fafaf9;
+      border-radius: 18px;
+      overflow: hidden;
+    }
+  </style>
+</head>
+<body class="bg-white text-stone-800 antialiased">
+
+  <!-- NAV -->
+  <header class="sticky top-0 z-50 bg-white/90 backdrop-blur border-b border-stone-100">
+    <div class="max-w-5xl mx-auto px-6 h-14 flex items-center justify-between">
+      <div class="flex items-center gap-2">
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#d97706" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a5 5 0 0 1 5 5c0 3-2 5.5-5 8-3-2.5-5-5-5-8a5 5 0 0 1 5-5z"/><circle cx="12" cy="7" r="1.5" fill="#d97706" stroke="none"/></svg>
+        <span class="font-semibold text-stone-900 text-[15px]">RiddleCraft</span>
+      </div>
+      <nav class="hidden md:flex items-center gap-6 text-sm text-stone-500">
+        <a href="#how-it-works" class="hover:text-stone-800 transition-colors">How it works</a>
+        <a href="#features" class="hover:text-stone-800 transition-colors">Features</a>
+        <a href="#testimonials" class="hover:text-stone-800 transition-colors">Testimonials</a>
+      </nav>
+      <a href="#submit" class="btn-primary py-2 px-4 text-sm">Submit your idea</a>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="max-w-5xl mx-auto px-6 pt-20 pb-24 md:pt-28 md:pb-32">
+    <div class="flex flex-col md:flex-row items-center gap-16">
+
+      <!-- Left: copy -->
+      <div class="flex-1 text-center md:text-left">
+        <div class="fade-up inline-flex items-center gap-2 text-amber-700 bg-amber-50 border border-amber-200 rounded-full px-3 py-1 text-xs font-medium mb-6">
+          <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+          Built for educators
+        </div>
+        <h1 class="fade-up stagger-1 text-4xl md:text-5xl font-bold text-stone-900 leading-tight tracking-tight mb-5">
+          Turn any idea into a<br class="hidden md:block" /> classroom riddle
+        </h1>
+        <p class="fade-up stagger-2 text-lg text-stone-500 leading-relaxed mb-8 max-w-md">
+          Describe a concept, a topic, or a clue — RiddleCraft shapes it into a polished riddle ready to drop into your escape room activity.
+        </p>
+        <div class="fade-up stagger-3 flex flex-col sm:flex-row gap-3 justify-center md:justify-start">
+          <a href="#submit" class="btn-primary">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+            Submit your idea
+          </a>
+          <a href="#how-it-works" class="btn-secondary">
+            See how it works
+          </a>
+        </div>
+        <p class="fade-up stagger-4 text-sm text-stone-400 mt-5">Free for educators — no credit card required.</p>
+      </div>
+
+      <!-- Right: SVG Phone Mockup -->
+      <div class="fade-up stagger-2 flex-shrink-0 w-64 md:w-72">
+        <svg viewBox="0 0 280 520" xmlns="http://www.w3.org/2000/svg" width="100%">
+          <!-- Phone shell -->
+          <rect x="10" y="10" width="260" height="500" rx="36" ry="36" fill="#1c1917" />
+          <rect x="14" y="14" width="252" height="492" rx="33" ry="33" fill="#292524" />
+          <!-- Screen -->
+          <rect x="20" y="20" width="240" height="480" rx="28" ry="28" fill="#fafaf9" />
+          <!-- Notch -->
+          <rect x="105" y="22" width="70" height="18" rx="9" fill="#1c1917" />
+
+          <!-- App top bar -->
+          <rect x="20" y="54" width="240" height="44" fill="#fff" />
+          <text x="140" y="81" text-anchor="middle" font-family="Inter, sans-serif" font-size="13" font-weight="600" fill="#1c1917">RiddleCraft</text>
+          <line x1="20" y1="98" x2="260" y2="98" stroke="#e7e5e4" stroke-width="1"/>
+
+          <!-- Input section label -->
+          <text x="36" y="122" font-family="Inter, sans-serif" font-size="10" fill="#a8a29e" font-weight="500">YOUR IDEA</text>
+
+          <!-- Input box -->
+          <rect x="28" y="130" width="224" height="52" rx="10" fill="#f5f5f4" stroke="#e7e5e4" stroke-width="1"/>
+          <text x="42" y="150" font-family="Inter, sans-serif" font-size="11" fill="#57534e">A cat that barks like a dog</text>
+          <text x="42" y="166" font-family="Inter, sans-serif" font-size="11" fill="#a8a29e">but never bites...</text>
+
+          <!-- Arrow / Generate button -->
+          <rect x="28" y="194" width="224" height="36" rx="10" fill="#d97706"/>
+          <text x="140" y="217" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" font-weight="600" fill="#fff">Generate Riddle</text>
+
+          <!-- Divider -->
+          <line x1="28" y1="244" x2="252" y2="244" stroke="#e7e5e4" stroke-width="1"/>
+
+          <!-- Output section label -->
+          <text x="36" y="264" font-family="Inter, sans-serif" font-size="10" fill="#a8a29e" font-weight="500">GENERATED RIDDLE</text>
+
+          <!-- Riddle card -->
+          <rect x="28" y="272" width="224" height="152" rx="12" fill="#fff" stroke="#e7e5e4" stroke-width="1"/>
+
+          <!-- Riddle icon area -->
+          <rect x="40" y="284" width="40" height="40" rx="8" fill="#fef3c7"/>
+          <!-- question mark icon -->
+          <text x="60" y="310" text-anchor="middle" font-family="Inter, sans-serif" font-size="20" fill="#d97706">?</text>
+
+          <!-- Difficulty badge -->
+          <rect x="192" y="288" width="48" height="18" rx="6" fill="#fef3c7"/>
+          <text x="216" y="301" text-anchor="middle" font-family="Inter, sans-serif" font-size="9" fill="#b45309" font-weight="600">Medium</text>
+
+          <!-- Riddle text -->
+          <text x="40" y="344" font-family="Inter, sans-serif" font-size="11" font-weight="600" fill="#1c1917">I speak without a voice,</text>
+          <text x="40" y="360" font-family="Inter, sans-serif" font-size="11" fill="#57534e">I contradict my name.</text>
+          <text x="40" y="376" font-family="Inter, sans-serif" font-size="11" fill="#57534e">I wear another's clothes</text>
+          <text x="40" y="392" font-family="Inter, sans-serif" font-size="11" fill="#57534e">and play a different game.</text>
+
+          <!-- Answer row -->
+          <line x1="40" y1="406" x2="240" y2="406" stroke="#f5f5f4" stroke-width="1"/>
+          <text x="40" y="420" font-family="Inter, sans-serif" font-size="10" fill="#a8a29e">Answer hidden — tap to reveal</text>
+
+          <!-- Export button -->
+          <rect x="28" y="436" width="106" height="30" rx="8" fill="#f5f5f4"/>
+          <text x="81" y="455" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" fill="#44403c" font-weight="500">Export</text>
+
+          <rect x="142" y="436" width="110" height="30" rx="8" fill="#fef3c7"/>
+          <text x="197" y="455" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" fill="#b45309" font-weight="600">Save Riddle</text>
+
+          <!-- Home indicator -->
+          <rect x="115" y="490" width="50" height="4" rx="2" fill="#44403c" opacity="0.3"/>
+        </svg>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section id="how-it-works" class="bg-stone-50 border-y border-stone-100 py-20 md:py-28">
+    <div class="max-w-5xl mx-auto px-6">
+      <div class="fade-up text-center mb-14">
+        <h2 class="text-3xl font-bold text-stone-900 tracking-tight mb-3">How it works</h2>
+        <p class="text-stone-500 text-base max-w-md mx-auto">Three steps from idea to classroom-ready riddle.</p>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-6">
+
+        <!-- Step 1 -->
+        <div class="fade-up stagger-1 card">
+          <div class="w-10 h-10 rounded-xl bg-amber-50 flex items-center justify-center mb-5">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#d97706" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+          </div>
+          <div class="text-xs font-semibold text-stone-400 mb-2 uppercase tracking-wide">Step 1</div>
+          <h3 class="text-base font-semibold text-stone-900 mb-2">Describe your idea</h3>
+          <p class="text-sm text-stone-500 leading-relaxed">Type a concept, a topic, or a loose clue — anything from a math rule to a historical event.</p>
+        </div>
+
+        <!-- Step 2 -->
+        <div class="fade-up stagger-2 card">
+          <div class="w-10 h-10 rounded-xl bg-amber-50 flex items-center justify-center mb-5">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#d97706" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>
+          </div>
+          <div class="text-xs font-semibold text-stone-400 mb-2 uppercase tracking-wide">Step 2</div>
+          <h3 class="text-base font-semibold text-stone-900 mb-2">Riddle is generated</h3>
+          <p class="text-sm text-stone-500 leading-relaxed">RiddleCraft shapes your idea into a well-formed riddle — with difficulty level, hints, and a hidden answer.</p>
+        </div>
+
+        <!-- Step 3 -->
+        <div class="fade-up stagger-3 card">
+          <div class="w-10 h-10 rounded-xl bg-amber-50 flex items-center justify-center mb-5">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#d97706" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          </div>
+          <div class="text-xs font-semibold text-stone-400 mb-2 uppercase tracking-wide">Step 3</div>
+          <h3 class="text-base font-semibold text-stone-900 mb-2">Export and use it</h3>
+          <p class="text-sm text-stone-500 leading-relaxed">Download as a card, copy to clipboard, or add directly to your escape room activity — ready to print or display.</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURES -->
+  <section id="features" class="py-20 md:py-28">
+    <div class="max-w-5xl mx-auto px-6">
+      <div class="fade-up text-center mb-14">
+        <h2 class="text-3xl font-bold text-stone-900 tracking-tight mb-3">Built for the classroom</h2>
+        <p class="text-stone-500 text-base max-w-md mx-auto">Everything you need to run an engaging escape room activity — without the prep overhead.</p>
+      </div>
+
+      <div class="grid sm:grid-cols-2 lg:grid-cols-2 gap-6">
+
+        <div class="fade-up stagger-1 card flex gap-5">
+          <div class="flex-shrink-0 w-10 h-10 rounded-xl bg-stone-100 flex items-center justify-center">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#57534e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+          </div>
+          <div>
+            <h3 class="text-base font-semibold text-stone-900 mb-1">Instant riddle generation</h3>
+            <p class="text-sm text-stone-500 leading-relaxed">Submit a prompt and receive a complete, curriculum-aligned riddle in under a second.</p>
+          </div>
+        </div>
+
+        <div class="fade-up stagger-2 card flex gap-5">
+          <div class="flex-shrink-0 w-10 h-10 rounded-xl bg-stone-100 flex items-center justify-center">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#57534e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          </div>
+          <div>
+            <h3 class="text-base font-semibold text-stone-900 mb-1">Age and grade adjustments</h3>
+            <p class="text-sm text-stone-500 leading-relaxed">Choose a difficulty tier and grade level — language, complexity, and clues are adjusted automatically.</p>
+          </div>
+        </div>
+
+        <div class="fade-up stagger-3 card flex gap-5">
+          <div class="flex-shrink-0 w-10 h-10 rounded-xl bg-stone-100 flex items-center justify-center">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#57534e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+          </div>
+          <div>
+            <h3 class="text-base font-semibold text-stone-900 mb-1">Riddle sets and sequences</h3>
+            <p class="text-sm text-stone-500 leading-relaxed">Group riddles into a set with a shared theme, building a full escape room narrative from your ideas.</p>
+          </div>
+        </div>
+
+        <div class="fade-up stagger-4 card flex gap-5">
+          <div class="flex-shrink-0 w-10 h-10 rounded-xl bg-stone-100 flex items-center justify-center">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#57534e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+          </div>
+          <div>
+            <h3 class="text-base font-semibold text-stone-900 mb-1">Export-ready formats</h3>
+            <p class="text-sm text-stone-500 leading-relaxed">Download as printable PDF cards or copy plain text — fits your workflow without extra steps.</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section id="testimonials" class="bg-stone-50 border-y border-stone-100 py-20 md:py-28">
+    <div class="max-w-5xl mx-auto px-6">
+      <div class="fade-up text-center mb-14">
+        <h2 class="text-3xl font-bold text-stone-900 tracking-tight mb-3">What educators say</h2>
+        <p class="text-stone-500 text-base max-w-md mx-auto">From primary school teachers to university lecturers.</p>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-6">
+
+        <div class="fade-up stagger-1 card">
+          <div class="flex gap-1 mb-4">
+            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="#d97706" stroke="none"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="#d97706" stroke="none"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="#d97706" stroke="none"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="#d97706" stroke="none"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="#d97706" stroke="none"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          </div>
+          <p class="text-sm text-stone-600 leading-relaxed mb-5">"I used to spend a whole evening writing riddles for our science escape room. Now I generate an entire set in twenty minutes. The quality is consistent and the kids genuinely can't tell."</p>
+          <div class="border-t border-stone-100 pt-4">
+            <div class="text-sm font-semibold text-stone-900">Sarah M.</div>
+            <div class="text-xs text-stone-400 mt-0.5">Middle school science teacher, Manchester</div>
+          </div>
+        </div>
+
+        <div class="fade-up stagger-2 card">
+          <div class="flex gap-1 mb-4">
+            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="#d97706" stroke="none"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="#d97706" stroke="none"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="#d97706" stroke="none"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="#d97706" stroke="none"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="#d97706" stroke="none"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          </div>
+          <p class="text-sm text-stone-600 leading-relaxed mb-5">"The difficulty slider is what makes this actually useful for a mixed-ability class. I can give different groups different riddles about the same topic — same theme, different depth."</p>
+          <div class="border-t border-stone-100 pt-4">
+            <div class="text-sm font-semibold text-stone-900">Daniel R.</div>
+            <div class="text-xs text-stone-400 mt-0.5">High school history teacher, Toronto</div>
+          </div>
+        </div>
+
+        <div class="fade-up stagger-3 card">
+          <div class="flex gap-1 mb-4">
+            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="#d97706" stroke="none"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="#d97706" stroke="none"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="#d97706" stroke="none"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="#d97706" stroke="none"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="#d97706" stroke="none"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          </div>
+          <p class="text-sm text-stone-600 leading-relaxed mb-5">"I run escape room workshops for university orientation. RiddleCraft halved my design time and the output is coherent enough that I barely need to edit anything before printing."</p>
+          <div class="border-t border-stone-100 pt-4">
+            <div class="text-sm font-semibold text-stone-900">Priya K.</div>
+            <div class="text-xs text-stone-400 mt-0.5">Learning designer, UCL</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- SUBMIT CTA -->
+  <section id="submit" class="py-20 md:py-28">
+    <div class="max-w-2xl mx-auto px-6 text-center">
+      <div class="fade-up">
+        <h2 class="text-3xl font-bold text-stone-900 tracking-tight mb-4">Ready to build your first riddle?</h2>
+        <p class="text-stone-500 text-base mb-8 max-w-sm mx-auto">Leave your idea below and we'll follow up with early access.</p>
+
+        <form
+          class="flex flex-col sm:flex-row gap-3 max-w-md mx-auto"
+          onsubmit="handleSubmit(event)"
+        >
+          <input
+            type="email"
+            placeholder="your@school.edu"
+            required
+            class="flex-1 border border-stone-200 rounded-xl px-4 py-3 text-sm text-stone-800 placeholder-stone-400 focus:outline-none focus:ring-2 focus:ring-amber-400 focus:border-transparent transition"
+          />
+          <button type="submit" class="btn-primary whitespace-nowrap">
+            <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+            Submit
+          </button>
+        </form>
+        <p id="form-success" class="hidden text-sm text-amber-700 mt-4 font-medium">You're on the list. We'll be in touch soon.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="border-t border-stone-100 py-10">
+    <div class="max-w-5xl mx-auto px-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div class="flex items-center gap-2">
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#d97706" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a5 5 0 0 1 5 5c0 3-2 5.5-5 8-3-2.5-5-5-5-8a5 5 0 0 1 5-5z"/><circle cx="12" cy="7" r="1.5" fill="#d97706" stroke="none"/></svg>
+        <span class="text-sm font-semibold text-stone-700">RiddleCraft</span>
+        <span class="text-stone-300 text-sm mx-1">—</span>
+        <span class="text-sm text-stone-400">Riddles for every classroom</span>
+      </div>
+      <p class="text-xs text-stone-400">&copy; 2026 RiddleCraft. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script>
+    // Scroll animations
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+    // Form submission
+    function handleSubmit(e) {
+      e.preventDefault();
+      e.target.style.display = 'none';
+      document.getElementById('form-success').classList.remove('hidden');
+    }
+  </script>
+</body>
+</html>
